@@ -34,7 +34,7 @@ source("/gpfs/data/cvrcbioinfolab/af1778/packages/SeuratDotPlot_WithLines/Seurat
 dotplot_with_lines(
   sobj,
   feature_blocks = list("Panel A" = c("Gene1", "Gene2"), "Panel B" = c("Gene3")),
-  assay = "RNA",
+  assay = "RNA",                   # confirm with the user (see "Assay and layer")
   group_by = "group_col",          # a factor keeps its level order
   title = "My panels",
   out_prefix = "results/.../dotplot_panels"
@@ -43,7 +43,7 @@ dotplot_with_lines(
 # Top markers per cluster
 marker_dotplot_with_lines(
   sobj = sobj,
-  assay = "RNA",
+  assay = "RNA",                   # confirm with the user (see "Assay and layer")
   n = 7,
   group_by = "celltype_col",
   rank_col = "score",              # or "avg_log2FC"
@@ -52,7 +52,7 @@ marker_dotplot_with_lines(
 )
 ```
 
-**Required:** `sobj`, `assay`, `group_by`, plus `feature_blocks` (gene sets) or `n` (markers).
+**Required:** `sobj`, `assay` (confirmed with the user), `group_by`, plus `feature_blocks` (gene sets) or `n` (markers).
 
 ## Options (defaults on)
 
@@ -96,12 +96,21 @@ Axis titles also follow the pre-flip mapping: `labs(x = <feature title>, y = <gr
 
 **Common bug:** swapping `geom_vline` / `geom_hline` or adding lines after `coord_flip()` bunches horizontal lines at the bottom.
 
-## Assay choice
+## Assay and layer: always confirm with the user
 
-For comparisons across conditions (genotype, treatment), plot the uncorrected `RNA` assay
-(`data` layer from `NormalizeData`), not an integrated assay (RISC, Harmony-corrected, SCT
-integrated): integration partly removes the condition difference, and "% expressed" needs real
-zeros. Integrated assays are fine for cluster-marker dotplots within one condition.
+Do not pick the assay or layer yourself. Before plotting, list the object's assays and layers
+(`Assays(sobj)`, `Layers(sobj[[assay]])`) and ask the user which to use, unless they have
+already said so for this plot. `DotPlot` colours from the `data` layer of the chosen assay;
+confirm that layer holds what the user expects (e.g. log-normalised values, not raw counts).
+
+Points worth raising when you ask:
+
+- Comparisons across conditions (genotype, treatment): an integrated assay (RISC,
+  Harmony-corrected, SCT integrated) can partly remove the condition difference, and its
+  "% expressed" may not reflect real zeros. The uncorrected assay avoids both.
+- Cluster-marker dotplots within one condition: an integrated assay is usually fine.
+- Non-RNA assays (gene activity, regulon AUC) have their own scale; "% expressed" means
+  "% with a value above 0".
 
 ## Checklist after plotting
 
