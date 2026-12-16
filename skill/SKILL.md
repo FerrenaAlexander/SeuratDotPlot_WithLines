@@ -23,9 +23,6 @@ Local clone (source it from here; pull before use if it may be stale):
 `example_run.R` in the same folder runs every mode on Seurat's `pbmc_small`. This skill's own
 canonical copy is `skill/SKILL.md` in that repository; keep `~/.claude/skills/seurat-marker-dotplot-with-lines/SKILL.md` identical to it.
 
-The older project copy (`CM_reprogramming_2026/.../2026_07_29_RegulonMarkerAnalysis/generic_seurat_marker_dotplot/`)
-predates the options below; do not copy from it.
-
 ## Quick start
 
 ```r

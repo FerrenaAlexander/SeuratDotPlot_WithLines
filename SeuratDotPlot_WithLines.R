@@ -189,13 +189,14 @@ dotplot_with_lines <- function(
     theme(axis.text.x = element_text(angle = 45, hjust = 1),
           legend.position = "bottom", legend.box = "vertical",
           legend.text = element_text(size = 8),
+          plot.background = element_rect(fill = "white", colour = NA),
           plot.margin = margin(5.5, right_margin, 5.5, 5.5))
 
   if (!is.null(out_prefix)) {
     if (is.null(height)) height <- max(6, 0.24 * length(features) + 3)
     if (is.null(width)) width <- max(6, 3.5 + 0.5 * n_groups + right_margin / 72)
-    ggsave(paste0(out_prefix, ".pdf"), p, width = width, height = height, limitsize = FALSE)
-    ggsave(paste0(out_prefix, ".png"), p, width = width, height = height, dpi = dpi, limitsize = FALSE)
+    ggsave(paste0(out_prefix, ".pdf"), p, width = width, height = height, bg = "white", limitsize = FALSE)
+    ggsave(paste0(out_prefix, ".png"), p, width = width, height = height, dpi = dpi, bg = "white", limitsize = FALSE)
   }
   invisible(p)
 }
